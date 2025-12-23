@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructor Idle 1997</title>
+    <style>
+        /* Windows 95/98 Style Retro UI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #008080;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        /* Retro Window Style */
+        .window {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            box-shadow: inset 1px 1px #dfdfdf;
+            margin: 10px auto;
+            max-width: 1200px;
+        }
+
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: white;
+            padding: 3px 5px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-bar-text {
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .window-body {
+            padding: 10px;
+        }
+
+        /* Retro Button Style */
+        .retro-btn {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 8px 16px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.1s;
+        }
+
+        .retro-btn:hover {
+            background: #d0d0d0;
+        }
+
+        .retro-btn:active {
+            border-color: #808080 #ffffff #ffffff #808080;
+            transform: translate(1px, 1px);
+        }
+
+        .retro-btn:disabled {
+            color: #808080;
+            cursor: not-allowed;
+        }
+
+        /* Resource Display */
+        .resources-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .resource-box {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .resource-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .resource-name {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 3px;
+        }
+
+        .resource-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .resource-rate {
+            font-size: 10px;
+            color: #008000;
+            margin-top: 3px;
+        }
+
+        /* Click Area */
+        .click-area {
+            background: #a0a0a0;
+            border: 2px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .click-btn {
+            background: #c0c0c0;
+            border: 3px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 20px 40px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .click-btn:hover {
+            background: #d0d0d0;
+        }
+
+        .click-btn:active {
+            transform: scale(0.95);
+            border-color: #808080 #ffffff #ffffff #808080;
+        }
+
+        /* Buildings Section */
+        .buildings-section {
+            margin-top: 15px;
+        }
+
+        .section-title {
+            background: #000080;
+            color: white;
+            padding: 5px 10px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .buildings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px;
+        }
+
+        .building-card {
+            background: #d0d0d0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 10px;
+        }
+
+        .building-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .building-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .building-level {
+            background: #000080;
+            color: white;
+            padding: 2px 8px;
+            font-size: 11px;
+        }
+
+        .building-info {
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .building-cost {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cost-item {
+            background: #c0c0c0;
+            border: 1px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            padding: 3px 6px;
+            font-size: 10px;
+        }
+
+        .building-stats {
+            font-size: 10px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        /* Upgrades Section */
+        .upgrades-section {
+            margin-top: 15px;
+        }
+
+        .upgrades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .upgrade-card {
+            background: #d0d0d0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 10px;
+        }
+
+        .upgrade-name {
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .upgrade-desc {
+            font-size: 10px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .upgrade-owned {
+            font-size: 11px;
+            color: #008000;
+            margin-bottom: 5px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #808080;
+            margin-bottom: 10px;
+        }
+
+        .tab {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            border-bottom: none;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 2px;
+        }
+
+        .tab.active {
+            background: #d0d0d0;
+            border-bottom: 2px solid #d0d0d0;
+            margin-bottom: -2px;
+        }
+
+        .tab:hover {
+            background: #d0d0d0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 10px;
+            color: #555;
+            border-top: 1px solid #808080;
+            margin-top: 10px;
+        }
+
+        .copyright {
+            margin-bottom: 5px;
+        }
+
+        .version {
+            color: #808080;
+        }
+
+        /* Floating Text Animation */
+        .floating-text {
+            position: fixed;
+            pointer-events: none;
+            font-weight: bold;
+            font-size: 14px;
+            animation: floatUp 1s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            background: #808080;
+            border: 1px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            height: 16px;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: #000080;
+            height: 100%;
+            transition: width 0.1s;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10px;
+            color: white;
+            text-shadow: 1px 1px #000;
+        }
+
+        /* Status Messages */
+        .status-message {
+            background: #ffffc0;
+            border: 1px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            padding: 5px 10px;
+            margin-bottom: 10px;
+            font-size: 11px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .window {
+                margin: 5px;
+            }
+
+            .resources-panel {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .buildings-grid, .upgrades-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .title-bar-text {
+                font-size: 12px;
+            }
+        }
+
+        /* Credits Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            padding: 20px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .modal-title {
+            background: #000080;
+            color: white;
+            padding: 5px;
+            margin: -20px -20px 15px -20px;
+        }
+
+        .credits-text {
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* Save indicator */
+        .save-indicator {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: #ffffc0;
+            border: 1px solid;
+            border-color: #808080 #ffffff #ffffff #808080;
+            padding: 5px 10px;
+            font-size: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Game Window -->
+    <div class="window">
+        <div class="title-bar">
+            <span class="title-bar-text">🏗️ Constructor Idle 1997</span>
+            <button class="retro-btn" onclick="openCredits()">Credits</button>
+        </div>
+        <div class="window-body">
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message" style="display: none;"></div>
+
+            <!-- Resources Panel -->
+            <div class="resources-panel">
+                <div class="resource-box">
+                    <div class="resource-icon">💰</div>
+                    <div class="resource-name">MONEY</div>
+                    <div class="resource-value" id="moneyDisplay">$0</div>
+                    <div class="resource-rate" id="moneyRate">+$0/sec</div>
+                </div>
+                <div class="resource-box">
+                    <div class="resource-icon">🧱</div>
+                    <div class="resource-name">MATERIALS</div>
+                    <div class="resource-value" id="materialsDisplay">0</div>
+                    <div class="resource-rate" id="materialsRate">+0/sec</div>
+                </div>
+                <div class="resource-box">
+                    <div class="resource-icon">👷</div>
+                    <div class="resource-name">WORKERS</div>
+                    <div class="resource-value" id="workersDisplay">0</div>
+                    <div class="resource-rate" id="workersRate">+0/sec</div>
+                </div>
+            </div>
+
+            <!-- Click Area -->
+            <div class="click-area">
+                <button class="click-btn" id="clickBtn" onclick="game.click()">
+                    🏗️ CONSTRUCT! (+$<span id="clickValue">1</span>)
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('buildings')">Buildings</div>
+                <div class="tab" onclick="switchTab('upgrades')">Upgrades</div>
+                <div class="tab" onclick="switchTab('stats')">Statistics</div>
+            </div>
+
+            <!-- Buildings Tab -->
+            <div id="buildingsTab" class="tab-content active">
+                <div class="buildings-grid" id="buildingsGrid">
+                    <!-- Buildings will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Upgrades Tab -->
+            <div id="upgradesTab" class="tab-content">
+                <div class="upgrades-grid" id="upgradesGrid">
+                    <!-- Upgrades will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Statistics Tab -->
+            <div id="statsTab" class="tab-content">
+                <div class="building-card">
+                    <h3 style="margin-bottom: 10px;">📊 Game Statistics</h3>
+                    <div class="building-info">
+                        <p>Total Clicks: <span id="totalClicks">0</span></p>
+                        <p>Total Money Earned: $<span id="totalMoneyEarned">0</span></p>
+                        <p>Total Materials Gathered: <span id="totalMaterials">0</span></p>
+                        <p>Buildings Constructed: <span id="totalBuildings">0</span></p>
+                        <p>Time Played: <span id="timePlayed">0:00:00</span></p>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+                    <button class="retro-btn" onclick="game.save()">💾 Save Game</button>
+                    <button class="retro-btn" onclick="game.load()">📂 Load Game</button>
+                    <button class="retro-btn" onclick="game.reset()">🗑️ Reset Game</button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="copyright">© 1997-2025 Constructor Idle Classic. All Rights Reserved.</div>
+                <div class="version">Version 1.0.0 | Classic Edition</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Credits Modal -->
+    <div id="creditsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-title">👨‍💻 Credits</div>
+            <div class="credits-text">
+                <p><strong>Constructor Idle 1997</strong></p>
+                <p>Version 1.0.0</p>
+                <br>
+                <p><strong>Game Developer</strong></p>
+                <p>Classic Games Studio</p>
+                <br>
+                <p><strong>Special Thanks</strong></p>
+                <p>All players who love<br>the art of construction!</p>
+                <br>
+                <p><em>Thank you for playing!</em></p>
+            </div>
+            <button class="retro-btn" onclick="closeCredits()">Close</button>
+        </div>
+    </div>
+
+    <!-- Save Indicator -->
+    <div id="saveIndicator" class="save-indicator">💾 Game Saved!</div>
+
+    <script>
+        // ========================================
+        // Constructor Idle 1997 - Game Engine
+        // ========================================
+
+        const GameConfig = {
+            FPS: 30,
+            SAVE_INTERVAL: 30000, // 30 seconds
+            CLICK_BASE_VALUE: 1,
+            AUTO_SAVE: true
+        };
+
+        // Building Definitions
+        const Buildings = [
+            {
+                id: 'shed',
+                name: '⛺ Shed',
+                baseCost: { money: 50, materials: 10 },
+                baseIncome: { money: 1, materials: 0 },
+                description: 'A small storage shed',
+                incomeInterval: 1000
+            },
+            {
+                id: 'house',
+                name: '🏠 House',
+                baseCost: { money: 200, materials: 50 },
+                baseIncome: { money: 5, materials: 1 },
+                description: 'A cozy family home',
+                incomeInterval: 1000
+            },
+            {
+                id: 'apartment',
+                name: '🏢 Apartment',
+                baseCost: { money: 1000, materials: 200 },
+                baseIncome: { money: 25, materials: 5 },
+                description: 'Multi-family living space',
+                incomeInterval: 1000
+            },
+            {
+                id: 'office',
+                name: '🏛️ Office',
+                baseCost: { money: 5000, materials: 1000 },
+                baseIncome: { money: 100, materials: 20 },
+                description: 'Business headquarters',
+                incomeInterval: 1000
+            },
+            {
+                id: 'factory',
+                name: '🏭 Factory',
+                baseCost: { money: 25000, materials: 5000 },
+                baseIncome: { money: 500, materials: 100 },
+                description: 'Mass production facility',
+                incomeInterval: 1000
+            },
+            {
+                id: 'skyscraper',
+                name: '🌆 Skyscraper',
+                baseCost: { money: 100000, materials: 25000 },
+                baseIncome: { money: 2000, materials: 500 },
+                description: 'Towering achievement',
+                incomeInterval: 1000
+            }
+        ];
+
+        // Upgrade Definitions
+        const Upgrades = [
+            {
+                id: 'click_power_1',
+                name: '💪 Better Tools',
+                description: 'Double click value',
+                baseCost: { money: 100 },
+                effect: { type: 'click_mult', value: 2 },
+                maxOwned: 5
+            },
+            {
+                id: 'speed_boost',
+                name: '⚡ Speed Training',
+                description: 'Workers are 50% faster',
+                baseCost: { money: 500 },
+                effect: { type: 'speed', value: 1.5 },
+                maxOwned: 1
+            },
+            {
+                id: 'efficiency_1',
+                name: '📐 Blueprints',
+                description: 'Buildings produce 25% more',
+                baseCost: { money: 1000 },
+                effect: { type: 'production', value: 1.25 },
+                maxOwned: 4
+            },
+            {
+                id: 'auto_material',
+                name: '🏗️ Auto Materials',
+                description: 'All buildings generate materials',
+                baseCost: { money: 5000 },
+                effect: { type: 'auto_material', value: true },
+                maxOwned: 1
+            },
+            {
+                id: 'worker_bonus',
+                name: '👷 Apprentices',
+                description: 'Each worker boosts income by 10%',
+                baseCost: { money: 2500 },
+                effect: { type: 'worker_bonus', value: 1.1 },
+                maxOwned: 10
+            },
+            {
+                id: 'critical_clicks',
+                name: '🎯 Precision',
+                description: '5% chance for 10x click value',
+                baseCost: { money: 10000 },
+                effect: { type: 'critical', value: 0.05, multiplier: 10 },
+                maxOwned: 1
+            },
+            {
+                id: 'material_bonus',
+                name: '⛏️ Mining Tools',
+                description: 'Materials worth 2x money',
+                baseCost: { money: 15000 },
+                effect: { type: 'material_value', value: 2 },
+                maxOwned: 1
+            },
+            {
+                id: 'golden_age',
+                name: '✨ Golden Age',
+                description: 'All production doubled',
+                baseCost: { money: 100000 },
+                effect: { type: 'global_mult', value: 2 },
+                maxOwned: 1
+            }
+        ];
+
+        // Game State Class
+        class GameState {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.resources = {
+                    money: 0,
+                    materials: 0,
+                    workers: 0
+                };
+                this.buildings = {};
+                this.upgrades = {};
+                this.statistics = {
+                    totalClicks: 0,
+                    totalMoneyEarned: 0,
+                    totalMaterialsGathered: 0,
+                    totalBuildingsConstructed: 0,
+                    timePlayed: 0
+                };
+                this.clickMultiplier = 1;
+                this.productionMultiplier = 1;
+                this.speedMultiplier = 1;
+                this.workerMultiplier = 1;
+                this.materialValue = 1;
+                this.criticalChance = 0;
+                this.criticalMultiplier = 10;
+                this.startTime = Date.now();
+
+                // Initialize buildings
+                Buildings.forEach(b => {
+                    this.buildings[b.id] = { count: 0, lastIncome: 0 };
+                });
+
+                // Initialize upgrades
+                Upgrades.forEach(u => {
+                    this.upgrades[u.id] = { owned: 0 };
+                });
+            }
+
+            calculateClickValue() {
+                let value = GameConfig.CLICK_BASE_VALUE * this.clickMultiplier;
+                if (Math.random() < this.criticalChance) {
+                    value *= this.criticalMultiplier;
+                    showFloatingText('CRITICAL!', 'gold');
+                }
+                return value;
+            }
+
+            calculateProduction() {
+                let moneyRate = 0;
+                let materialsRate = 0;
+
+                Buildings.forEach(building => {
+                    const state = this.buildings[building.id];
+                    if (state.count > 0) {
+                        moneyRate += building.baseIncome.money * state.count * this.productionMultiplier * this.workerMultiplier;
+                        if (building.baseIncome.materials > 0 || this.hasUpgradeEffect('auto_material')) {
+                            materialsRate += (building.baseIncome.materials || 1) * state.count * this.productionMultiplier * this.workerMultiplier;
+                        }
+                    }
+                });
+
+                moneyRate *= this.speedMultiplier;
+                materialsRate *= this.speedMultiplier;
+
+                if (this.hasUpgradeEffect('global_mult')) {
+                    moneyRate *= 2;
+                    materialsRate *= 2;
+                }
+
+                return { money: moneyRate, materials: materialsRate };
+            }
+
+            getBuildingCost(building) {
+                const state = this.buildings[building.id];
+                const baseMoney = building.baseCost.money * Math.pow(1.15, state.count);
+                const baseMaterials = building.baseCost.materials * Math.pow(1.15, state.count);
+                return {
+                    money: Math.floor(baseMoney),
+                    materials: Math.floor(baseMaterials)
+                };
+            }
+
+            getUpgradeCost(upgrade) {
+                const state = this.upgrades[upgrade.id];
+                if (state.owned >= upgrade.maxOwned) return null;
+                return {
+                    money: Math.floor(upgrade.baseCost.money * Math.pow(1.5, state.owned))
+                };
+            }
+
+            hasUpgradeEffect(effectType) {
+                return Upgrades.some(u => {
+                    const state = this.upgrades[u.id];
+                    if (state.owned > 0 && u.effect.type === effectType) return true;
+                    return false;
+                });
+            }
+
+            applyUpgrades() {
+                this.clickMultiplier = 1;
+                this.productionMultiplier = 1;
+                this.speedMultiplier = 1;
+                this.workerMultiplier = 1;
+                this.materialValue = 1;
+                this.criticalChance = 0;
+
+                Upgrades.forEach(upgrade => {
+                    const state = this.upgrades[upgrade.id];
+                    if (state.owned > 0) {
+                        switch (upgrade.effect.type) {
+                            case 'click_mult':
+                                this.clickMultiplier *= Math.pow(upgrade.effect.value, state.owned);
+                                break;
+                            case 'production':
+                                this.productionMultiplier *= Math.pow(upgrade.effect.value, state.owned);
+                                break;
+                            case 'speed':
+                                this.speedMultiplier *= upgrade.effect.value;
+                                break;
+                            case 'worker_bonus':
+                                this.workerMultiplier *= Math.pow(upgrade.effect.value, state.owned);
+                                break;
+                            case 'material_value':
+                                this.materialValue *= upgrade.effect.value;
+                                break;
+                            case 'critical':
+                                this.criticalChance = upgrade.effect.value;
+                                this.criticalMultiplier = upgrade.effect.multiplier;
+                                break;
+                            case 'global_mult':
+                                if (state.owned > 0) {
+                                    this.productionMultiplier *= 2;
+                                }
+                                break;
+                        }
+                    }
+                });
+            }
+        }
+
+        // Game Engine Class
+        class GameEngine {
+            constructor() {
+                this.state = new GameState();
+                this.lastUpdate = Date.now();
+                this.lastSave = Date.now();
+                this.running = false;
+                this.animationFrame = null;
+            }
+
+            start() {
+                this.running = true;
+                this.lastUpdate = Date.now();
+                this.gameLoop();
+                this.load();
+                showStatus('Welcome to Constructor Idle 1997! Start building!');
+            }
+
+            stop() {
+                this.running = false;
+                if (this.animationFrame) {
+                    cancelAnimationFrame(this.animationFrame);
+                }
+            }
+
+            gameLoop() {
+                if (!this.running) return;
+
+                const now = Date.now();
+                const delta = (now - this.lastUpdate) / 1000;
+                this.lastUpdate = now;
+
+                // Update resources
+                const production = this.state.calculateProduction();
+                this.state.resources.money += production.money * delta;
+                this.state.resources.materials += production.materials * delta;
+
+                // Update statistics
+                this.state.statistics.totalMoneyEarned += production.money * delta;
+                this.state.statistics.totalMaterialsGathered += production.materials * delta;
+                this.state.statistics.timePlayed = now - this.state.startTime;
+
+                // Auto-save
+                if (GameConfig.AUTO_SAVE && now - this.lastSave > GameConfig.SAVE_INTERVAL) {
+                    this.save();
+                    this.lastSave = now;
+                }
+
+                // Update UI
+                this.updateUI();
+
+                this.animationFrame = requestAnimationFrame(() => this.gameLoop());
+            }
+
+            click() {
+                const value = this.state.calculateClickValue();
+                this.state.resources.money += value;
+                this.state.statistics.totalClicks++;
+                this.state.statistics.totalMoneyEarned += value;
+
+                showFloatingText(`+$${formatNumber(value)}`, '#00ff00');
+                this.updateUI();
+            }
+
+            buyBuilding(buildingId) {
+                const building = Buildings.find(b => b.id === buildingId);
+                if (!building) return;
+
+                const cost = this.state.getBuildingCost(building);
+                if (this.state.resources.money >= cost.money && this.state.resources.materials >= cost.materials) {
+                    this.state.resources.money -= cost.money;
+                    this.state.resources.materials -= cost.materials;
+                    this.state.buildings[buildingId].count++;
+                    this.state.statistics.totalBuildingsConstructed++;
+                    this.updateUI();
+                    showStatus(`Built a ${building.name}!`);
+                } else {
+                    showStatus('Not enough resources!');
+                }
+            }
+
+            buyUpgrade(upgradeId) {
+                const upgrade = Upgrades.find(u => u.id === upgradeId);
+                if (!upgrade) return;
+
+                const cost = this.state.getUpgradeCost(upgrade);
+                if (!cost) {
+                    showStatus('Maximum level reached!');
+                    return;
+                }
+
+                if (this.state.resources.money >= cost.money) {
+                    this.state.resources.money -= cost.money;
+                    this.state.upgrades[upgradeId].owned++;
+                    this.state.applyUpgrades();
+                    this.updateUI();
+                    showStatus(`Purchased ${upgrade.name}!`);
+                } else {
+                    showStatus('Not enough money!');
+                }
+            }
+
+            updateUI() {
+                // Update resources
+                document.getElementById('moneyDisplay').textContent = '$' + formatNumber(Math.floor(this.state.resources.money));
+                document.getElementById('materialsDisplay').textContent = formatNumber(Math.floor(this.state.resources.materials));
+                document.getElementById('workersDisplay').textContent = formatNumber(this.state.resources.workers);
+
+                // Update rates
+                const production = this.state.calculateProduction();
+                document.getElementById('moneyRate').textContent = `+$${formatNumber(production.money.toFixed(1))}/sec`;
+                document.getElementById('materialsRate').textContent = `+${formatNumber(production.materials.toFixed(1))}/sec`;
+                document.getElementById('workersRate').textContent = `+${formatNumber(0)}/sec`;
+
+                // Update click value
+                document.getElementById('clickValue').textContent = formatNumber(this.state.calculateClickValue());
+
+                // Update buildings
+                this.renderBuildings();
+
+                // Update upgrades
+                this.renderUpgrades();
+
+                // Update statistics
+                document.getElementById('totalClicks').textContent = formatNumber(this.state.statistics.totalClicks);
+                document.getElementById('totalMoneyEarned').textContent = formatNumber(Math.floor(this.state.statistics.totalMoneyEarned));
+                document.getElementById('totalMaterials').textContent = formatNumber(Math.floor(this.state.statistics.totalMaterialsGathered));
+                document.getElementById('totalBuildings').textContent = formatNumber(this.state.statistics.totalBuildingsConstructed);
+                document.getElementById('timePlayed').textContent = formatTime(this.state.statistics.timePlayed);
+            }
+
+            renderBuildings() {
+                const grid = document.getElementById('buildingsGrid');
+                let html = '';
+
+                Buildings.forEach(building => {
+                    const state = this.state.buildings[building.id];
+                    const cost = this.state.getBuildingCost(building);
+                    const canAfford = this.state.resources.money >= cost.money && this.state.resources.materials >= cost.materials;
+                    const production = building.baseIncome;
+                    const totalProduction = {
+                        money: production.money * state.count * this.state.productionMultiplier * this.state.workerMultiplier,
+                        materials: (production.materials || 0) * state.count * this.state.productionMultiplier * this.state.workerMultiplier
+                    };
+
+                    html += `
+                        <div class="building-card">
+                            <div class="building-header">
+                                <span class="building-name">${building.name}</span>
+                                <span class="building-level">Level ${state.count}</span>
+                            </div>
+                            <div class="building-info">${building.description}</div>
+                            <div class="building-cost">
+                                <span class="cost-item">💰 $${formatNumber(cost.money)}</span>
+                                <span class="cost-item">🧱 ${formatNumber(cost.materials)}</span>
+                            </div>
+                            <div class="building-stats">
+                                <div>Produces: $${formatNumber(totalProduction.money.toFixed(1))}/sec</div>
+                                ${totalProduction.materials > 0 ? `<div>Materials: +${formatNumber(totalProduction.materials.toFixed(1))}/sec</div>` : ''}
+                            </div>
+                            <button class="retro-btn" ${!canAfford ? 'disabled' : ''} onclick="game.buyBuilding('${building.id}')">
+                                Build
+                            </button>
+                        </div>
+                    `;
+                });
+
+                grid.innerHTML = html;
+            }
+
+            renderUpgrades() {
+                const grid = document.getElementById('upgradesGrid');
+                let html = '';
+
+                Upgrades.forEach(upgrade => {
+                    const cost = this.state.getUpgradeCost(upgrade);
+                    const state = this.state.upgrades[upgrade.id];
+                    const canAfford = cost && this.state.resources.money >= cost.money;
+
+                    if (state.owned >= upgrade.maxOwned) return;
+
+                    html += `
+                        <div class="upgrade-card">
+                            <div class="upgrade-name">${upgrade.name}</div>
+                            <div class="upgrade-desc">${upgrade.description}</div>
+                            <div class="upgrade-owned">Owned: ${state.owned}/${upgrade.maxOwned}</div>
+                            <div class="building-cost">
+                                <span class="cost-item">💰 $${formatNumber(cost.money)}</span>
+                            </div>
+                            <button class="retro-btn" ${!canAfford ? 'disabled' : ''} onclick="game.buyUpgrade('${upgrade.id}')">
+                                Buy
+                            </button>
+                        </div>
+                    `;
+                });
+
+                if (html === '') {
+                    html = '<div class="building-card">All upgrades purchased! 🎉</div>';
+                }
+
+                grid.innerHTML = html;
+            }
+
+            save() {
+                const saveData = {
+                    state: this.state,
+                    timestamp: Date.now()
+                };
+                localStorage.setItem('constructorIdle1997', JSON.stringify(saveData));
+                this.lastSave = Date.now();
+                showSaveIndicator();
+            }
+
+            load() {
+                try {
+                    const saveData = localStorage.getItem('constructorIdle1997');
+                    if (saveData) {
+                        const data = JSON.parse(saveData);
+                        this.state = data.state;
+                        this.state.applyUpgrades();
+                        this.startTime = Date.now() - this.state.statistics.timePlayed;
+                        this.updateUI();
+                        showStatus('Game loaded successfully!');
+                    }
+                } catch (e) {
+                    console.error('Failed to load game:', e);
+                    showStatus('Failed to load save file');
+                }
+            }
+
+            reset() {
+                if (confirm('Are you sure you want to reset all progress? This cannot be undone!')) {
+                    this.state.reset();
+                    this.state.applyUpgrades();
+                    this.startTime = Date.now();
+                    localStorage.removeItem('constructorIdle1997');
+                    this.updateUI();
+                    showStatus('Game reset! Starting fresh...');
+                }
+            }
+        }
+
+        // Utility Functions
+        function formatNumber(num) {
+            if (num >= 1000000000) {
+                return (num / 1000000000).toFixed(2) + 'B';
+            } else if (num >= 1000000) {
+                return (num / 1000000).toFixed(2) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(2) + 'K';
+            }
+            return num.toString();
+        }
+
+        function formatTime(ms) {
+            const seconds = Math.floor(ms / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            return `${hours}:${(minutes % 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
+        }
+
+        function showFloatingText(text, color = '#00ff00') {
+            const btn = document.getElementById('clickBtn');
+            const rect = btn.getBoundingClientRect();
+            const floating = document.createElement('div');
+            floating.className = 'floating-text';
+            floating.textContent = text;
+            floating.style.left = (rect.left + rect.width / 2) + 'px';
+            floating.style.top = rect.top + 'px';
+            floating.style.color = color;
+            document.body.appendChild(floating);
+            setTimeout(() => floating.remove(), 1000);
+        }
+
+        function showStatus(message) {
+            const status = document.getElementById('statusMessage');
+            status.textContent = message;
+            status.style.display = 'block';
+            setTimeout(() => status.style.display = 'none', 3000);
+        }
+
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => indicator.classList.remove('show'), 2000);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            document.querySelector(`.tab[onclick="switchTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        function openCredits() {
+            document.getElementById('creditsModal').classList.add('active');
+        }
+
+        function closeCredits() {
+            document.getElementById('creditsModal').classList.remove('active');
+        }
+
+        // Initialize Game
+        let game;
+        document.addEventListener('DOMContentLoaded', () => {
+            game = new GameEngine();
+            game.start();
+
+            // Close modal on outside click
+            document.getElementById('creditsModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('creditsModal')) {
+                    closeCredits();
+                }
+            });
+        });
+
+        // Save on page unload
+        window.addEventListener('beforeunload', () => {
+            if (game) game.save();
+        });
+    </script>
+</body>
+</html>
